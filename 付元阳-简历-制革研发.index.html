@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>付元阳 - 个人简历（制革方向研发岗）</title>
+<style>
+    :root{
+        --ink:#1c1c1c;
+        --sub:#6a6a6a;
+        --line:#e5e1db;
+        --accent:#8a5a34;
+        --soft:#faf8f5;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+        background:#efedea;
+        font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+        color:var(--ink);
+        padding:28px 0;
+        -webkit-font-smoothing:antialiased;
+    }
+    .page{
+        width:210mm;
+        min-height:297mm;
+        background:#fff;
+        margin:0 auto;
+        padding:16mm 18mm 14mm;
+        box-shadow:0 4px 24px rgba(0,0,0,.10);
+    }
+
+    /* ---------- 头部 ---------- */
+    .head{
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-end;
+        padding-bottom:14px;
+        border-bottom:2px solid var(--ink);
+    }
+    .name{
+        font-size:30px;
+        font-weight:600;
+        letter-spacing:6px;
+        line-height:1.1;
+    }
+    .name span{
+        display:block;
+        font-size:10.5px;
+        font-weight:400;
+        letter-spacing:1.5px;
+        color:var(--sub);
+        margin-top:8px;
+    }
+    .contact{
+        text-align:right;
+        font-size:11px;
+        line-height:1.85;
+        color:var(--sub);
+    }
+    .contact b{color:var(--ink);font-weight:500;}
+
+    .target{
+        display:flex;
+        gap:0;
+        margin:0 0 18px;
+        border-bottom:1px solid var(--line);
+        padding:12px 0;
+        font-size:11.5px;
+        color:var(--sub);
+    }
+    .target div{
+        flex:1;
+        padding-right:10px;
+        border-right:1px solid var(--line);
+    }
+    .target div:last-child{border-right:none;}
+    .target em{
+        display:block;
+        font-style:normal;
+        font-size:9.5px;
+        letter-spacing:1.5px;
+        color:#a09a92;
+        margin-bottom:4px;
+    }
+    .target strong{font-weight:500;color:var(--ink);font-size:11.5px;}
+
+    /* ---------- 区块 ---------- */
+    section{margin-bottom:16px;}
+    h2{
+        font-size:12px;
+        font-weight:600;
+        letter-spacing:3px;
+        color:var(--accent);
+        padding-bottom:6px;
+        margin-bottom:11px;
+        border-bottom:1px solid var(--line);
+        position:relative;
+    }
+    h2::before{
+        content:"";
+        position:absolute;
+        left:0;bottom:-1px;
+        width:34px;height:2px;
+        background:var(--accent);
+    }
+
+    .row{
+        display:flex;
+        justify-content:space-between;
+        align-items:baseline;
+        gap:12px;
+    }
+    .row .t{font-size:13px;font-weight:600;letter-spacing:.3px;}
+    .row .t small{font-weight:400;color:var(--sub);font-size:11.5px;letter-spacing:0;}
+    .row .d{font-size:11px;color:var(--sub);white-space:nowrap;letter-spacing:.5px;}
+
+    .item{margin-bottom:12px;}
+    .item:last-child{margin-bottom:0;}
+    .meta{font-size:11px;color:var(--sub);margin-top:3px;line-height:1.7;}
+
+    ul{list-style:none;margin-top:6px;}
+    ul li{
+        position:relative;
+        padding-left:12px;
+        font-size:11.5px;
+        line-height:1.75;
+        color:#333;
+        margin-bottom:2px;
+    }
+    ul li::before{
+        content:"";
+        position:absolute;
+        left:0;top:9px;
+        width:4px;height:4px;
+        border-radius:50%;
+        background:#c9b8a4;
+    }
+    ul li b{font-weight:600;color:var(--ink);}
+
+    .tag{
+        display:inline-block;
+        font-size:10px;
+        letter-spacing:.5px;
+        padding:1px 7px;
+        border:1px solid #d8c4ae;
+        color:var(--accent);
+        border-radius:2px;
+        margin-left:8px;
+        vertical-align:1.5px;
+        font-weight:500;
+        white-space:nowrap;
+    }
+    .tag.award{border-color:var(--accent);background:var(--soft);}
+
+    /* ---------- 核心优势 ---------- */
+    .edge{
+        background:var(--soft);
+        border-left:2px solid var(--accent);
+        padding:11px 14px;
+        margin-bottom:16px;
+    }
+    .edge p{
+        font-size:11.5px;
+        line-height:1.85;
+        color:#333;
+        padding-left:14px;
+        position:relative;
+        margin-bottom:3px;
+    }
+    .edge p:last-child{margin-bottom:0;}
+    .edge p::before{
+        content:"";
+        position:absolute;
+        left:0;top:8px;
+        width:5px;height:1px;
+        background:var(--accent);
+    }
+    .edge b{font-weight:600;}
+
+    /* ---------- 技能 ---------- */
+    .skill{display:flex;font-size:11.5px;line-height:1.9;border-bottom:1px dashed #eee9e2;}
+    .skill:last-child{border-bottom:none;}
+    .skill .k{
+        width:82px;
+        flex:0 0 82px;
+        color:var(--accent);
+        font-weight:600;
+        letter-spacing:.5px;
+        font-size:11px;
+    }
+    .skill .v{color:#333;}
+
+    @media print{
+        body{background:#fff;padding:0;}
+        .page{box-shadow:none;margin:0;width:auto;min-height:auto;padding:14mm 16mm;}
+        section{page-break-inside:avoid;}
+    }
+    @page{size:A4;margin:0;}
+</style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 头部 -->
+    <div class="head">
+        <div class="name">
+            付元阳
+            <span>轻化工程（制革方向）· 2028 届本科</span>
+        </div>
+        <div class="contact">
+            <div><b>13378746711</b>　|　fyy3527934039@qq.com</div>
+            <div>陕西科技大学　|　西安</div>
+        </div>
+    </div>
+
+    <!-- 求职信息 -->
+    <div class="target">
+        <div><em>求职意向</em><strong>制革方向研发岗（校招）</strong></div>
+        <div><em>意向地点</em><strong>四川省（全省均可）</strong></div>
+        <div><em>到岗时间</em><strong>2028 年毕业可入职</strong></div>
+    </div>
+
+    <!-- 核心优势 -->
+    <div class="edge">
+        <p><b>专业对口：</b>轻化工程（制革方向）科班在读，系统学习制革工艺课程，能独立完成铬液制作与铬鞣实验操作。</p>
+        <p><b>科研完整：</b>省级大创项目已结题，全程参与实验操作、数据整理、报告撰写与成果汇报，具备研发岗所需的实验与输出能力。</p>
+        <p><b>成果可讲：</b>全国大学生能源经济学术创意大赛省级二等奖项目答辩人，能把技术原理、产品逻辑与市场前景讲清楚。</p>
+    </div>
+
+    <!-- 教育背景 -->
+    <section>
+        <h2>教育背景</h2>
+        <div class="item">
+            <div class="row">
+                <div class="t">陕西科技大学　<small>轻化工程｜本科</small></div>
+                <div class="d">2024.09 — 2028.06</div>
+            </div>
+            <div class="meta">GPA 2.7 / 5.0</div>
+            <ul>
+                <li>专业方向为制革，核心学习制革工艺、鞣制化学、制革助剂与皮革理化检测等内容。</li>
+                <li>课程实验中完成<b>铬液配制、铬鞣操作、坯革取样</b>等实操环节，具备流程理解与动手基础。</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 科研与项目 -->
+    <section>
+        <h2>科研与项目经历</h2>
+        <div class="item">
+            <div class="row">
+                <div class="t">陕西科技大学 2025 年大学生创新训练计划<span class="tag">省级立项 · 已结题</span></div>
+                <div class="d">2025</div>
+            </div>
+            <div class="meta">项目名称：生物质纤维改性磷酸铁锂材料助力高性能锂离子动力电池</div>
+            <ul>
+                <li>参与材料制备与改性相关实验，按方案执行操作并记录实验现象与数据。</li>
+                <li>负责实验数据整理与图表输出，配合完成项目结题报告撰写。</li>
+                <li>承担项目汇报 PPT 制作，梳理技术路线与结果呈现逻辑。</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 竞赛经历 -->
+    <section>
+        <h2>竞赛经历</h2>
+
+        <div class="item">
+            <div class="row">
+                <div class="t">第十二届全国大学生能源经济学术创意大赛<span class="tag award">省级二等奖</span></div>
+                <div class="d">2026.06</div>
+            </div>
+            <div class="meta">项目：变“革”为胶，胶尽木用　|　担任答辩人</div>
+            <ul>
+                <li>负责现场答辩，完整讲解项目产生背景、产品原理、市场需求、市场前景与未来规划。</li>
+            </ul>
+        </div>
+
+        <div class="item">
+            <div class="row">
+                <div class="t">中国国际大学生创新大赛（2026）<span class="tag">校级铜奖</span></div>
+                <div class="d">2026</div>
+            </div>
+            <div class="meta">项目：变“革”为胶，胶尽木用　|　负责 PPT 制作</div>
+            <ul>
+                <li>独立完成参赛 PPT 的框架设计与视觉呈现，将项目逻辑转化为可读的展示内容。</li>
+            </ul>
+        </div>
+
+        <div class="item">
+            <div class="row">
+                <div class="t">首届“时代杯”全国大学生零碳科技创新大赛<span class="tag">西北赛区三等奖</span></div>
+                <div class="d">2026.10</div>
+            </div>
+            <div class="meta">晋级西北赛区区域赛　|　负责文案与 PPT 制作</div>
+            <ul>
+                <li>承担项目文案撰写与展示材料制作，配合团队完成参赛材料打磨。</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 社会实践 -->
+    <section>
+        <h2>社会实践经历</h2>
+        <div class="item">
+            <div class="row">
+                <div class="t">海文考研　<small>校园代理</small></div>
+                <div class="d">2025.09 — 至今</div>
+            </div>
+            <ul>
+                <li>负责校园宣传与资料发放，面向本校学生做需求答疑与信息对接。</li>
+                <li>组建并运营学生交流社群，累计触达、拉新约 <b>200 人</b>，沉淀稳定的校内渠道资源。</li>
+                <li>协助组织校园讲座与宣讲活动，参与前期筹备、现场执行与秩序维护。</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 技能与证书 -->
+    <section>
+        <h2>技能与证书</h2>
+        <div class="skill"><div class="k">专业实操</div><div class="v">铬液制作、铬鞣实验操作、皮革基础实验流程</div></div>
+        <div class="skill"><div class="k">实验能力</div><div class="v">实验方案执行、现象与数据记录、数据整理与图表输出、结题报告撰写</div></div>
+        <div class="skill"><div class="k">工具软件</div><div class="v">Word、PowerPoint（参赛与结题材料独立制作）；日常使用 AI 工具辅助资料整理与文案优化</div></div>
+        <div class="skill"><div class="k">语言证书</div><div class="v">CET-4　441 分</div></div>
+    </section>
+
+    <!-- 个人优势（如后续补充志愿服务，可在此前插入独立区块） -->
+    <section>
+        <h2>个人优势</h2>
+        <ul>
+            <li><b>表达与答辩：</b>多次承担项目答辩与汇报，逻辑清楚、表达稳定，能在评审与面试场景中讲清技术内容。</li>
+            <li><b>材料能力：</b>具备实验记录、数据整理、报告撰写、PPT 与文案的完整输出经验，可独立完成研发岗的文档与汇报工作。</li>
+            <li><b>心态与方向：</b>善于思考、抗压稳定；专业方向明确，目标集中在制革研发，愿意在四川长期发展。</li>
+        </ul>
+    </section>
+
+</div>
+</body>
+</html>
